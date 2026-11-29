@@ -22,6 +22,7 @@ services:
     - EMAIL_ADMIN=${EMAIL_ADMIN:-admin@localhost}
     volumes:
     - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    - ./certs:/certs:ro
     - caddy_data:/data
     - caddy_config:/config
     restart: always

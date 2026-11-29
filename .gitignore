@@ -21,3 +21,6 @@ bin/
 lib/
 bin.fork-k2/
 lib.fork-k2/
+
+# TLS certificate and key of the proxy (Cloudflare Origin CA)
+certs/

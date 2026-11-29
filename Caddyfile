@@ -8,9 +8,9 @@
 }
 
 {$DOMAIN}:443 {
-	tls {
-		issuer internal
-	}
+	# Cloudflare Origin CA (*.ccmai.org, until 2041): lets Cloudflare run in Full (strict).
+	# The files are in certs/, outside git.
+	tls /certs/origin.crt /certs/origin.key
 
 	header {
 		Strict-Transport-Security "max-age=31536000;"
