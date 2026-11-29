@@ -1,39 +1,40 @@
 # llama-hardened
 
-Stack de inferencia LLM del VPS con **llama-server** (fork `MBZUAI-IFM/llama.cpp`
-rama `model/K2Horizon`, commit `35999d1`) detrás de **Caddy** con autenticación
-`X-API-Key`. Sirve modelos de la familia **K2-Horizon** (arquitectura MoVA) que
-el Ollama actual aún no soporta.
+Stack de inferencia LLM del VPS: **llama-server** (llama.cpp, contenedor `llama-qwen`)
+detrás de **Caddy** (`llama-proxy`) con autenticación `X-API-Key`.
 
-- Endpoint público: `https://webuillama.ccmai.org/v1/chat/completions` (Cloudflare → Caddy `:8443`)
-- Auth: header `X-API-Key` (misma clave que ollama-hardened, en `.env`)
-- Modelo por defecto: `K2-Horizon-7B-Q4_K_M.gguf` (5.6 GB, Q4_K_M)
-- Imagen: compilada del fork (binarios en `bin/`, libs en `lib/`), servida desde el contenedor `llama-core`
-
-## Requisitos
-
-- Docker + docker compose plugin en el VPS
-- Modelo GGUF en `models/` (copiado de `~/k2-test/`)
-- `.env` con `OLLAMA_API_KEY`, `DOMAIN`, `EMAIL_ADMIN` (igual que ollama-hardened)
+- Modelo: `Qwen3.6-35B-A3B-UD-Q4_K_M.gguf` (22 GB) + `mmproj-qwen3.6-F16.gguf` (visión)
+- Endpoint: `https://webuillama.ccmai.org:8443/v1/chat/completions` (alias legacy `/ollama/*`)
+- Auth: header `X-API-Key` (clave en `.env`, `OLLAMA_API_KEY`)
+- El puerto 8080 de llama-server no se publica: sólo se sale por el proxy (`8443`)
 
 ## Uso
 
 ```bash
-./setup.sh          # build + up + verificación
-sudo docker compose logs -f llama    # logs del servidor
+./setup.sh                           # instala lo que falte + build + up + verificación
+sudo docker compose logs -f qwen     # logs del servidor
 sudo docker compose down             # parar
 ```
 
-Verificación real (desde fuera, por Cloudflare):
+`setup.sh` es idempotente y prepara un servidor vacío. Detecta e instala sólo lo que falta:
+
+| Qué | De dónde |
+|---|---|
+| `docker`, `docker compose` v2, `buildx`, `curl` | `apt` |
+| `bin/`, `lib/` (llama-server) | release oficial de llama.cpp (`LLAMA_BUILD`, por defecto `b10655`) |
+| `models/*.gguf` | Hugging Face `unsloth/Qwen3.6-35B-A3B-GGUF` (reanuda descargas, comprueba tamaño) |
+| `.env` | lo genera con una API key nueva si no existe |
+
+Requisitos de la máquina: x86_64, ~32 GB de RAM libres, ~25 GB de disco y el puerto
+`8443/tcp` abierto en el firewall.
+
+## Verificación desde fuera
 
 ```bash
 KEY=$(grep "^OLLAMA_API_KEY=" .env | cut -d= -f2)
 curl -sS -H "X-API-Key: $KEY" \
   -d '{"messages":[{"role":"user","content":"di ok"}],"max_tokens":50}' \
-  https://webuillama.ccmai.org/v1/chat/completions
+  https://webuillama.ccmai.org:8443/v1/chat/completions
 ```
 
-## Nota
-
-Cuando el soporte K2 llegue al llama.cpp mainline y a Ollama, este stack podrá
-migrarse a un `ollama create` y retirar el servicio `llama` (ver `k2-llama-mainline-watch`).
+Ver `PENDIENTES.md` para rendimiento medido y tareas abiertas.

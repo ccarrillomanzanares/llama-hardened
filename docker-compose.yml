@@ -42,6 +42,8 @@ services:
     - /tmp
     entrypoint:
     - /entrypoint-qwen36.sh
+    environment:
+    - LLAMA_THREADS=${LLAMA_THREADS:-4}
     volumes:
     - ./models:/models:ro
     networks:
