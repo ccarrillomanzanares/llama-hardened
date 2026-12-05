@@ -11,6 +11,6 @@ VOLUME ["/models"]
 EXPOSE 8080
 COPY entrypoint.sh /entrypoint.sh
 COPY entrypoint-qwen.sh /entrypoint-qwen.sh
-COPY entrypoint-qwen36.sh /entrypoint-qwen36.sh
-RUN chmod +x /entrypoint.sh /entrypoint-qwen.sh /entrypoint-qwen36.sh
+COPY entrypoint-qwen4.sh /entrypoint-qwen4.sh
+RUN chmod +x /entrypoint.sh /entrypoint-qwen.sh /entrypoint-qwen4.sh
 ENTRYPOINT ["/entrypoint.sh"]

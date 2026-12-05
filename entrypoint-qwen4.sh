@@ -1,0 +1,36 @@
+#!/bin/sh
+# llama-server hardened entrypoint - serve Qwen4-35B-A3B (MoE, agentico, multimodal)
+# Desde el 2026-12-05 (antes Qwen3.6-35B-A3B). llama.cpp b12977: el b10655 anterior no carga este modelo.
+# El modelo va partido en dos ficheros: se da el primero y llama-server abre el segundo.
+#
+# Hilos: LLAMA_THREADS (por defecto 4). Con Qwen3.6, medido el 2026-11-28 en un VPS Contabo de 16 vCPU
+# (77.216.132.44, abandonado): 4-5 hilos -> 3-5 t/s; 8 -> 2,3 t/s; 14 -> 0,3 t/s (mas hilos = peor).
+# En el VPS actual (31.220.80.78) con 4 hilos: Qwen3.6 9-12 t/s (2026-11-29); Qwen4 8,5-10 t/s (2026-12-05).
+#
+# Muestreo: el que recomienda la ficha del modelo para responder SIN razonamiento, que es como lo usan los
+# clientes de OSYR (mandan enable_thinking=false y ningun parametro de muestreo): temperatura 0,7, top-p 0,8,
+# top-k 20, min-p 0, presence-penalty 1,5, sin repeat-penalty. Con razonamiento la ficha da 1,0 / 0,95 / 20 /
+# 0 / 0: el cliente que lo quiera lo manda en su peticion.
+# Si el modelo volviera a entrar en bucle (paso con Qwen3.6 el 13 Sep 2026: una llamada a herramienta
+# degenero en tuberias "grep -v" repetidas, JSON invalido y un HTTP 500), lo que se uso entonces fue
+#   --repeat-penalty 1.1 --repeat-last-n 256 --dry-multiplier 0.8 --dry-base 1.75 --dry-allowed-length 2
+#   --top-p 0.9 --top-k 40 --min-p 0.05
+#
+# No activar --tools, --agent, --ui-mcp-proxy ni --connect: darian a quien tenga la clave de la API una shell
+# o una salida a la red desde este contenedor. Vienen apagados; que sigan asi.
+set -e
+export LD_LIBRARY_PATH=/usr/local/lib
+exec /usr/local/bin/llama-server \
+  -m /models/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf \
+  --mmproj /models/mmproj-qwen4-F16.gguf \
+  --host 0.0.0.0 \
+  --port 8080 \
+  --jinja \
+  -c 32768 \
+  -t "${LLAMA_THREADS:-4}" \
+  --temp 0.7 \
+  --top-p 0.8 \
+  --top-k 20 \
+  --min-p 0 \
+  --presence-penalty 1.5 \
+  --repeat-penalty 1.0

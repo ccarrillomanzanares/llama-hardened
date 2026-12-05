@@ -9,17 +9,18 @@
 #   5. build + up + verificación
 #
 # Variables opcionales:
-#   LLAMA_BUILD=b10655   release de llama.cpp a descargar si faltan los binarios
+#   LLAMA_BUILD=b12977   release de llama.cpp a descargar si faltan los binarios
 #   SKIP_MODELS=1        no descargar modelos (falla después si no están)
 set -euo pipefail
 cd "$(dirname "$0")"
 
-LLAMA_BUILD="${LLAMA_BUILD:-b10655}"   # build verificado en producción con este modelo
-HF_REPO="unsloth/Qwen3.6-35B-A3B-GGUF"
+LLAMA_BUILD="${LLAMA_BUILD:-b12977}"   # build verificado en producción con este modelo (el b10655 no lo carga)
+HF_REPO="unsloth/Qwen4-35B-A3B-GGUF"
 # fichero local | fichero en el repo de HF | tamaño exacto en bytes
 MODELS=(
-  "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf|Qwen3.6-35B-A3B-UD-Q4_K_M.gguf|22134528992"
-  "mmproj-qwen3.6-F16.gguf|mmproj-F16.gguf|899283680"
+  "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf|UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf|23664328800"
+  "Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf|UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf|11520258240"
+  "mmproj-qwen4-F16.gguf|mmproj-F16.gguf|899283200"
 )
 SERVICE=qwen
 CONTAINER=llama-qwen
@@ -129,7 +130,7 @@ $DC build "$SERVICE"
 say "Levantando el stack"
 $DC up -d
 
-say "Esperando a que $CONTAINER cargue el modelo (22 GB, puede tardar varios minutos)"
+say "Esperando a que $CONTAINER cargue el modelo (35 GB, puede tardar varios minutos)"
 ready=0
 for _ in $(seq 1 180); do
   if $SUDO docker exec "$CONTAINER" curl -sf -m 3 http://127.0.0.1:8080/health >/dev/null 2>&1; then

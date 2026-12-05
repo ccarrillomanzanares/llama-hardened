@@ -3,7 +3,7 @@
 Stack de inferencia LLM del VPS: **llama-server** (llama.cpp, contenedor `llama-qwen`)
 detrás de **Caddy** (`llama-proxy`) con autenticación `X-API-Key`.
 
-- Modelo: `Qwen3.6-35B-A3B-UD-Q4_K_M.gguf` (22 GB) + `mmproj-qwen3.6-F16.gguf` (visión)
+- Modelo: Qwen4-35B-A3B, `Qwen4-35B-A3B-UD-Q4_K_M-0000{1,2}-of-00002.gguf` (35 GB en dos ficheros) + `mmproj-qwen4-F16.gguf` (visión)
 - Endpoint: `https://webuillama.ccmai.org:8443/v1/chat/completions` (alias legacy `/ollama/*`)
 - Auth: header `X-API-Key` (clave en `.env`, `OLLAMA_API_KEY`)
 - El puerto 8080 de llama-server no se publica: sólo se sale por el proxy (`8443`)
@@ -21,11 +21,11 @@ sudo docker compose down             # parar
 | Qué | De dónde |
 |---|---|
 | `docker`, `docker compose` v2, `buildx`, `curl` | `apt` |
-| `bin/`, `lib/` (llama-server) | release oficial de llama.cpp (`LLAMA_BUILD`, por defecto `b10655`) |
-| `models/*.gguf` | Hugging Face `unsloth/Qwen3.6-35B-A3B-GGUF` (reanuda descargas, comprueba tamaño) |
+| `bin/`, `lib/` (llama-server) | release oficial de llama.cpp (`LLAMA_BUILD`, por defecto `b12977`) |
+| `models/*.gguf` | Hugging Face `unsloth/Qwen4-35B-A3B-GGUF` (reanuda descargas, comprueba tamaño) |
 | `.env` | lo genera con una API key nueva si no existe |
 
-Requisitos de la máquina: x86_64, ~32 GB de RAM libres, ~25 GB de disco y el puerto
+Requisitos de la máquina: x86_64, ~45 GB de RAM libres, ~40 GB de disco y el puerto
 `8443/tcp` abierto en el firewall.
 
 ## Verificación desde fuera

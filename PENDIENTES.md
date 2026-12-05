@@ -1,6 +1,11 @@
 # Pendientes — llama-hardened
 
-**Actualizado:** 2026-09-25
+**Actualizado:** 2026-09-25 (y una nota del 2026-12-05)
+
+> **2026-12-05:** el modelo que se sirve es ahora **Qwen4-35B-A3B** (UD-Q4_K_M, 35 GB en dos ficheros) con
+> llama.cpp b12977, 4 hilos y el muestreo de la ficha del modelo (ver `entrypoint-qwen4.sh`). Medido ese día:
+> 8,5-10 t/s con 4 hilos y unos 6 t/s con 14 (el `.env` de este servidor decía 14: ahora dice 4).
+> Lo que sigue describe el servidor tal como estaba con Qwen3.6.
 **Estado:** stack verificado en producción. `llama-qwen` sirviendo Qwen3.6-35B-A3B (Q4_K_M),
 38 h arriba, 0 reinicios, detrás de Caddy con `X-API-Key`. Sin incidencias abiertas.
 

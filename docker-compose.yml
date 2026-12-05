@@ -42,7 +42,7 @@ services:
     tmpfs:
     - /tmp
     entrypoint:
-    - /entrypoint-qwen36.sh
+    - /entrypoint-qwen4.sh
     environment:
     - LLAMA_THREADS=${LLAMA_THREADS:-4}
     volumes:

@@ -22,7 +22,7 @@
 		respond "OK" 200
 	}
 
-	# /v1/*: API OpenAI-compat. Es el MISMO modelo que /ollama (Qwen3.6-35B-A3B).
+	# /v1/*: API OpenAI-compat. Es el MISMO modelo que /ollama (Qwen4-35B-A3B).
 	@llama_api {
 		path /v1/*
 	}
