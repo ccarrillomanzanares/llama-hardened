@@ -45,8 +45,10 @@ services:
     - /entrypoint-qwen4.sh
     environment:
     - LLAMA_THREADS=${LLAMA_THREADS:-4}
+    - LLAMA_THREADS_BATCH=${LLAMA_THREADS_BATCH:-12}
     volumes:
     - ./models:/models:ro
+    - ./entrypoint-qwen4.sh:/entrypoint-qwen4.sh:ro
     networks:
     - backend-network
     restart: always

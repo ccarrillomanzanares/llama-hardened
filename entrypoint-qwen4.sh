@@ -6,6 +6,9 @@
 # Hilos: LLAMA_THREADS (por defecto 4). Con Qwen3.6, medido el 2026-11-28 en un VPS Contabo de 16 vCPU
 # (77.216.132.44, abandonado): 4-5 hilos -> 3-5 t/s; 8 -> 2,3 t/s; 14 -> 0,3 t/s (mas hilos = peor).
 # En el VPS actual (31.220.80.78) con 4 hilos: Qwen3.6 9-12 t/s (2026-11-29); Qwen4 8,5-10 t/s (2026-12-05).
+# Hilos de lectura (-tb, LLAMA_THREADS_BATCH) medidos el 2026-12-06 con un prompt de 2.600 tokens y el VPS
+# ocupado por otra prueba: 4/4 lee 35 t/s; 6/6 46; 4/12 entre 43 y 74 (media 63); 6/12 y 6/16 peor; 8/12 escribe
+# peor (5-8). Escritura 8-10 t/s en todos. Puesto 4/12; repetir la medida con el VPS tranquilo.
 #
 # Muestreo: el que recomienda la ficha del modelo para responder SIN razonamiento, que es como lo usan los
 # clientes de OSYR (mandan enable_thinking=false y ningun parametro de muestreo): temperatura 0,7, top-p 0,8,
@@ -28,6 +31,7 @@ exec /usr/local/bin/llama-server \
   --jinja \
   -c 32768 \
   -t "${LLAMA_THREADS:-4}" \
+  -tb "${LLAMA_THREADS_BATCH:-${LLAMA_THREADS:-4}}" \
   --temp 0.7 \
   --top-p 0.8 \
   --top-k 20 \
