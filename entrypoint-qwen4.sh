@@ -9,6 +9,8 @@
 # Hilos de lectura (-tb, LLAMA_THREADS_BATCH) medidos el 2026-12-06 con un prompt de 2.600 tokens y el VPS
 # ocupado por otra prueba: 4/4 lee 35 t/s; 6/6 46; 4/12 entre 43 y 74 (media 63); 6/12 y 6/16 peor; 8/12 escribe
 # peor (5-8). Escritura 8-10 t/s en todos. Puesto 4/12; repetir la medida con el VPS tranquilo.
+# Contexto: 65536 desde el 2026-12-06 (antes 32768): 4 conversaciones a la vez sin echarse unas a otras de la
+# memoria compartida (kv_unified); unos GB mas de RAM.
 #
 # Muestreo: el que recomienda la ficha del modelo para responder SIN razonamiento, que es como lo usan los
 # clientes de OSYR (mandan enable_thinking=false y ningun parametro de muestreo): temperatura 0,7, top-p 0,8,
@@ -29,7 +31,7 @@ exec /usr/local/bin/llama-server \
   --host 0.0.0.0 \
   --port 8080 \
   --jinja \
-  -c 32768 \
+  -c 65536 \
   -t "${LLAMA_THREADS:-4}" \
   -tb "${LLAMA_THREADS_BATCH:-${LLAMA_THREADS:-4}}" \
   --temp 0.7 \
