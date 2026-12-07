@@ -9,6 +9,9 @@
 # Hilos de lectura (-tb, LLAMA_THREADS_BATCH) medidos el 2026-12-06 con un prompt de 2.600 tokens y el VPS
 # ocupado por otra prueba: 4/4 lee 35 t/s; 6/6 46; 4/12 entre 43 y 74 (media 63); 6/12 y 6/16 peor; 8/12 escribe
 # peor (5-8). Escritura 8-10 t/s en todos. Puesto 4/12; repetir la medida con el VPS tranquilo.
+# Repetida el 2026-12-06/07 de noche con el VPS tranquilo (3 peticiones cada una): 4/4 lee 37-39 t/s y escribe
+# 8,9-9,1; 4/12 lee 35-54 y escribe 6,1-8,7; 6/12 lee 29-34; 8/12 lee 14-32; 6/6 lee 33-36 y escribe 6,6-7,4.
+# Puesto 4/4: escribe un 25 % mas rapido y estable; con el precalentado del chat se lee poco en cada pregunta.
 # Contexto: 65536 desde el 2026-12-06 (antes 32768): 4 conversaciones a la vez sin echarse unas a otras de la
 # memoria compartida (kv_unified); unos GB mas de RAM.
 #
