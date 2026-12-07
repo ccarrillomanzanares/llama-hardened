@@ -21,10 +21,11 @@
 	handle /health {
 		respond "OK" 200
 	}
+	# /props (7 Dec 2026): OSYR reads the real context size from it (default_generation_settings.n_ctx), with the key
 
 	# /v1/*: API OpenAI-compat. Es el MISMO modelo que /ollama (Qwen4-35B-A3B).
 	@llama_api {
-		path /v1/*
+		path /v1/* /props
 	}
 	handle @llama_api {
 		@valid_key {
