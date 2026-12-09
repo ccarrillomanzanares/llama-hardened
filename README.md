@@ -42,4 +42,4 @@ Ver `PENDIENTES.md` para rendimiento medido y tareas abiertas.
 ## MTP (tried 8 Dec 2026, removed)
 Unsloth's 7 Dec Qwen4 GGUF (MTP head fixed) with llama.cpp master b13085 and `--spec-type draft-mtp --spec-draft-n-max 2`:
 on this CPU it gave no gain (code 8.8 t/s, prose 5.6 t/s against 9-10 without). Rolled back the same day; every file of
-the trial deleted (Carlos). The model files here are still the 5 Dec ones (part 1 sha256 e726deb2…).
+the trial deleted (owner's decision). The model files here are still the 5 Dec ones (part 1 sha256 e726deb2…).
